@@ -1,0 +1,4 @@
+fraudurl==1.0.1
+tldextract==5.1.3
+PySide6-Essentials==6.10.1
+tomli>=2.0; python_version < "3.11"
