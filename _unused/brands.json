@@ -1,0 +1,9 @@
+{
+  "brands": [
+    "google", "microsoft", "apple", "paypal", "amazon", "facebook", "instagram", "netflix", "docusign", "dropbox",
+    "adobe", "linkedin", "twitter", "twitch", "github", "gitlab", "slack", "zoom", "steam", "spotify", "airbnb",
+    "uber", "wise", "stripe", "shopify", "telegram", "whatsapp", "discord", "roblox", "ebay", "walmart",
+    "samsung", "oracle", "intel", "nvidia", "protonmail", "okta", "coinbase", "binance", "revolut", "vk",
+    "yandex", "tiktok", "aliexpress", "booking", "fedex", "dhl", "sberbank"
+  ]
+}
