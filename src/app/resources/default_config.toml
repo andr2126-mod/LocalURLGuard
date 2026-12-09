@@ -1,0 +1,51 @@
+app_name = "Local URL Guard"
+analyzer_version = "1.0.0"
+engine = "fraudurl"
+# Главная страница домена из списка Tranco не помечается подозрительной только по оценке модели.
+popular_root_is_safe = true
+
+[scoring]
+safe_threshold = 29
+suspicious_threshold = 69
+
+[limits]
+max_url_length = 2048
+max_input_length = 8192
+max_batch_file_size = 20971520
+
+[lists]
+suspicious_tlds = [".zip", ".mov", ".top", ".xyz", ".click", ".shop", ".live", ".gq", ".tk"]
+allowed_schemes = ["http", "https"]
+shortener_domains = ["bit.ly", "tinyurl.com", "t.co", "is.gd", "ow.ly", "cutt.ly"]
+suspicious_terms = ["login", "verify", "account", "secure", "update", "password", "wallet", "signin", "confirm", "bank", "invoice", "unlock"]
+brands = ["google", "microsoft", "apple", "paypal", "amazon", "facebook", "instagram", "netflix", "docusign", "dropbox", "adobe", "linkedin", "twitter", "twitch", "github", "gitlab", "slack", "zoom", "steam", "spotify", "airbnb", "uber", "wise", "stripe", "shopify", "telegram", "whatsapp", "discord", "roblox", "ebay", "walmart", "samsung", "oracle", "intel", "nvidia", "protonmail", "okta", "coinbase", "binance", "revolut", "vk", "yandex", "tiktok", "aliexpress", "booking", "fedex", "dhl", "sberbank"]
+# Площадки, где страницы создают сами пользователи: бренд или «login» в адресе требуют проверки.
+user_content_hosts = ["sites.google.com", "docs.google.com", "drive.google.com", "storage.googleapis.com", "forms.gle", "forms.office.com", "raw.githubusercontent.com"]
+blocked_domains = []
+trusted_domains = ["example.com", "localhost", "google.com", "accounts.google.com", "login.google.com", "microsoft.com", "login.microsoftonline.com", "live.com", "account.live.com", "apple.com", "appleid.apple.com", "paypal.com", "amazon.com", "facebook.com", "instagram.com", "linkedin.com", "github.com", "githubusercontent.com"]
+
+[weights]
+ip_host = 30
+suspicious_tld = 18
+typosquatting = 35
+long_url = 12
+many_subdomains = 12
+at_symbol = 25
+punycode = 18
+suspicious_terms = 16
+entropy = 14
+many_separators = 10
+brand_mismatch = 25
+suspicious_port = 14
+many_parameters = 10
+double_encoding = 18
+unusual_scheme = 35
+shortener = 10
+homoglyph = 25
+hidden_host = 30
+deep_path = 8
+redirect_parameter = 12
+credential_path = 18
+numeric_ratio = 10
+repeated_characters = 8
+local_blocklist = 60
